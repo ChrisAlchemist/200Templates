@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mr Bit Burger | Hamburguesas Artesanales, Alitas, Malteadas</title>
+<meta name="description" content="Mr Bit Burger — Hamburguesas artesanales, hot dogs, alitas, boneless, malteadas y sodas italianas. Servicio a domicilio y pago con tarjeta.">
+<meta name="keywords" content="hamburguesas, burgers, alitas, boneless, malteadas, hot dogs, comida rapida, mr bit burger">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Poppins:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#2fb6ab;       /* verde menta paneles */
+  --teal-dark:#1f8f86;
+  --red:#e23b34;        /* rojo diner */
+  --red-dark:#c22d27;
+  --cream:#f3ead7;      /* crema fondo */
+  --cream-2:#efe4cd;
+  --amber:#f6a623;      /* etiquetas precio */
+  --yellow:#ffcf2d;
+  --ink:#21201d;        /* casi negro */
+  --white:#ffffff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;color:var(--ink);background:var(--cream);line-height:1.5}
+h1,h2,h3,.display{font-family:'Anton',sans-serif;letter-spacing:.5px;text-transform:uppercase;font-weight:400}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+
+/* checkered strip */
+.checker{height:18px;width:100%;
+  background:
+   linear-gradient(45deg,var(--ink) 25%,transparent 25%) -18px 0/36px 36px,
+   linear-gradient(-45deg,var(--ink) 25%,transparent 25%) -18px 0/36px 36px,
+   linear-gradient(45deg,transparent 75%,var(--ink) 75%) -18px 0/36px 36px,
+   linear-gradient(-45deg,transparent 75%,var(--ink) 75%) -18px 0/36px 36px,
+   var(--white);
+  background-repeat:repeat-x;
+}
+
+/* NAV */
+header{position:sticky;top:0;z-index:50;background:var(--cream);box-shadow:0 2px 14px rgba(0,0,0,.12)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;max-width:1160px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px}
+.logo-badge{background:var(--red);color:var(--cream);font-family:'Anton';font-size:26px;line-height:1;
+  padding:8px 12px 6px;border-radius:10px;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.logo-badge span{color:var(--yellow)}
+.brand small{display:block;font-family:'Bebas Neue';letter-spacing:4px;font-size:14px;color:var(--teal-dark)}
+nav ul{list-style:none;display:flex;gap:22px;align-items:center}
+nav a{font-family:'Bebas Neue';font-size:20px;letter-spacing:1px;color:var(--ink);transition:color .2s}
+nav a:hover{color:var(--red)}
+.btn{display:inline-block;background:var(--red);color:#fff;font-family:'Bebas Neue';letter-spacing:1px;
+  font-size:18px;padding:9px 18px;border-radius:30px;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);
+  cursor:pointer;transition:transform .12s}
+.btn:hover{transform:translate(-1px,-1px)}
+.btn.amber{background:var(--amber);color:var(--ink)}
+.btn.teal{background:var(--teal)}
+.menu-toggle{display:none;font-size:28px;background:none;border:0;cursor:pointer}
+
+/* HERO */
+.hero{position:relative;background:var(--red);color:var(--cream);overflow:hidden}
+.hero .checker-side{position:absolute;top:0;left:0;height:100%;width:42px;
+  background:
+   linear-gradient(45deg,var(--ink) 25%,transparent 25%) 0 0/21px 21px,
+   linear-gradient(-45deg,var(--ink) 25%,transparent 25%) 0 0/21px 21px,
+   linear-gradient(45deg,transparent 75%,var(--ink) 75%) 0 0/21px 21px,
+   linear-gradient(-45deg,transparent 75%,var(--ink) 75%) 0 0/21px 21px,
+   var(--white)}
+.hero-inner{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;
+  max-width:1160px;margin:0 auto;padding:54px 20px 54px 70px}
+.hero h1{font-size:clamp(44px,7vw,84px);line-height:.92;color:var(--cream);text-shadow:4px 4px 0 var(--ink)}
+.hero h1 em{font-family:'Pacifico',cursive;text-transform:none;color:var(--yellow);font-size:.62em;display:block;
+  text-shadow:2px 2px 0 var(--ink);margin-top:6px}
+.hero p{font-size:18px;margin:18px 0 26px;max-width:440px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-img{position:relative}
+.hero-img img{border-radius:16px;border:5px solid var(--cream);box-shadow:8px 8px 0 var(--ink);transform:rotate(2deg)}
+.tag-float{position:absolute;top:-18px;right:-10px;background:var(--yellow);color:var(--ink);
+  font-family:'Anton';font-size:20px;padding:14px;border-radius:50%;border:3px solid var(--ink);
+  transform:rotate(-12deg);width:96px;height:96px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1}
+
+/* SECTION TITLE */
+.sec{padding:64px 0}
+.sec-head{text-align:center;margin-bottom:14px}
+.sec-head .kicker{font-family:'Pacifico',cursive;color:var(--red);font-size:22px}
+.sec-head h2{font-size:clamp(34px,5vw,56px);color:var(--ink);text-shadow:3px 3px 0 var(--amber)}
+.sec-head p{color:#6b6256;max-width:560px;margin:8px auto 0}
+
+/* CATEGORY FILTER */
+.filters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0 34px}
+.filters button{font-family:'Bebas Neue';font-size:19px;letter-spacing:1px;background:var(--white);
+  color:var(--ink);border:2px solid var(--ink);padding:7px 16px;border-radius:30px;cursor:pointer;
+  box-shadow:2px 2px 0 var(--ink);transition:.15s}
+.filters button:hover{background:var(--cream-2)}
+.filters button.active{background:var(--teal);color:#fff}
+
+/* MENU GRID */
+.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 34px}
+.menu-item{display:flex;gap:14px;background:var(--white);border:2px solid var(--ink);border-radius:14px;
+  padding:14px 16px;box-shadow:4px 4px 0 rgba(33,32,29,.18)}
+.menu-item .mi-body{flex:1}
+.menu-item .mi-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.menu-item h3{font-family:'Anton';font-size:20px;letter-spacing:.4px}
+.menu-item .price{font-family:'Anton';color:var(--red);font-size:21px;white-space:nowrap}
+.menu-item .desc{font-size:13.5px;color:#6b6256;margin-top:3px}
+.menu-item .combo{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.menu-item .combo span{background:var(--cream-2);border:1px solid #d9cbac;border-radius:20px;
+  font-size:11.5px;padding:3px 9px;color:#5a5346;font-weight:600}
+.menu-item .combo b{color:var(--teal-dark)}
+.cat-badge{align-self:flex-start;font-family:'Bebas Neue';font-size:11px;letter-spacing:1px;
+  background:var(--amber);color:var(--ink);padding:2px 8px;border-radius:6px;border:1.5px solid var(--ink)}
+
+.note-bar{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.note-bar span{background:var(--ink);color:var(--cream);font-family:'Bebas Neue';letter-spacing:1px;
+  font-size:16px;padding:8px 16px;border-radius:30px}
+.note-bar span.teal{background:var(--teal)}
+.note-bar span.red{background:var(--red)}
+
+/* combos legend */
+.combos-info{background:var(--teal);color:#fff;text-align:center;padding:34px 0;border-top:4px solid var(--ink);border-bottom:4px solid var(--ink)}
+.combos-info h2{color:var(--cream);font-size:34px;text-shadow:2px 2px 0 var(--ink)}
+.combos-info .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:840px;margin:22px auto 0}
+.combos-info .c{background:rgba(255,255,255,.12);border:2px solid var(--cream);border-radius:12px;padding:16px}
+.combos-info .c b{display:block;font-family:'Anton';font-size:22px}
+
+/* GALLERY */
+.gallery{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.gallery a{border:3px solid var(--ink);border-radius:10px;overflow:hidden;box-shadow:4px 4px 0 rgba(33,32,29,.2);transition:transform .15s}
+.gallery a:hover{transform:translateY(-4px)}
+
+/* CONTACT */
+.contact{background:var(--ink);color:var(--cream)}
+.contact .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding:56px 20px;max-width:1160px;margin:0 auto}
+.contact h2{color:var(--yellow);font-size:46px}
+.contact p{color:#cfc7b6;margin:10px 0 22px}
+.info-row{display:flex;align-items:center;gap:12px;margin:12px 0;font-size:17px}
+.info-row .ic{background:var(--red);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.social{display:flex;gap:12px;margin-top:18px}
+.social a{background:var(--teal);width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;border:2px solid var(--cream)}
+.qr-card{background:var(--cream);color:var(--ink);border-radius:16px;padding:22px;text-align:center;border:4px solid var(--red)}
+.qr-card .qbox{width:170px;height:170px;margin:12px auto;background:
+  repeating-conic-gradient(var(--ink) 0% 25%, var(--cream) 0% 50%) 0 0/22px 22px;border:3px solid var(--ink);border-radius:8px}
+.qr-card h3{font-size:22px}
+
+footer{background:#171614;color:#8d8576;text-align:center;padding:22px;font-size:14px}
+footer b{color:var(--cream)}
+
+@media(max-width:860px){
+  .hero-inner{grid-template-columns:1fr;padding:40px 20px 40px 56px}
+  .hero-img{order:-1;max-width:360px}
+  .menu-grid{grid-template-columns:1fr}
+  .combos-info .grid{grid-template-columns:1fr}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .contact .grid{grid-template-columns:1fr}
+  nav ul{display:none;position:absolute;top:64px;right:0;background:var(--cream);flex-direction:column;
+    padding:18px 26px;gap:14px;box-shadow:0 8px 20px rgba(0,0,0,.2);border-radius:0 0 0 14px}
+  nav ul.open{display:flex}
+  .menu-toggle{display:block}
+}
+</style>
+</head>
+<body>
+
+<div class="checker"></div>
+<header>
+  <div class="nav">
+    <div class="brand">
+      <div class="logo-badge">MR<span>BIT</span></div>
+      <small>Burger</small>
+    </div>
+    <button class="menu-toggle" onclick="document.getElementById('navlist').classList.toggle('open')">☰</button>
+    <nav>
+      <ul id="navlist">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#menu">Menú</a></li>
+        <li><a href="#combos">Combos</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#contacto" class="btn amber">Pide a domicilio</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="checker-side"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h1>Mr Bit Burger<em>¡Buen Provecho!</em></h1>
+      <p>Hamburguesas <b>artesanales</b>, alitas, boneless, malteadas de helado artesanal y sodas italianas. Hechas para el antojo.</p>
+      <div class="hero-cta">
+        <a href="#menu" class="btn amber">Ver el menú</a>
+        <a href="#contacto" class="btn teal">Servicio a domicilio</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="assets/promo-hero.jpeg" alt="Mr Bit Burger — malteada, hamburguesa y papas">
+      <div class="tag-float">100%<br>ARTE-<br>SANAL</div>
+    </div>
+  </div>
+</section>
+<div class="checker"></div>
+
+<!-- MENU -->
+<section class="sec" id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">lo más delicioso</div>
+      <h2>Nuestro Menú</h2>
+      <p>Filtra por categoría. Todos nuestros panes son artesanales. Haz tu burger doble por <b>$20</b> extra · ingrediente extra se cobra.</p>
+    </div>
+
+    <div class="filters" id="filters">
+      <button class="active" data-cat="all">Todo</button>
+      <button data-cat="burgers">Burgers</button>
+      <button data-cat="hotdogs">Hot Dogs</button>
+      <button data-cat="alitas">Alitas</button>
+      <button data-cat="boneless">Boneless</button>
+      <button data-cat="snacks">Snacks</button>
+      <button data-cat="kids">Combo Kids</button>
+      <button data-cat="malteadas">Malteadas</button>
+      <button data-cat="sodas">Sodas</button>
+    </div>
+
+    <div class="menu-grid" id="menuGrid"></div>
+
+    <div class="note-bar">
+      <span class="teal">💳 Pago con tarjeta — cualquier tarjeta</span>
+      <span class="red">🛵 Servicio a domicilio</span>
+      <span>♻️ Charola para llevar +$5 — Cuidemos el planeta</span>
+    </div>
+  </div>
+</section>
+
+<!-- COMBOS INFO -->
+<section class="combos-info" id="combos">
+  <div class="wrap">
+    <h2>Arma tu Combo</h2>
+    <div class="grid">
+      <div class="c"><b>Normal</b>Solo el platillo, a la carta.</div>
+      <div class="c"><b>Combo +$40</b>Papas a la francesa y refresco.</div>
+      <div class="c"><b>Combo +$60</b>Papas a la francesa y malteada.</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="sec" id="galeria">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">míralo todo</div>
+      <h2>Galería &amp; Menú</h2>
+      <p>El menú impreso original de Mr Bit Burger.</p>
+    </div>
+    <div class="gallery">
+      <a href="assets/promo-hero.jpeg" target="_blank"><img src="assets/promo-hero.jpeg" alt="Promo Mr Bit"></a>
+      <a href="assets/menu-burgers.jpeg" target="_blank"><img src="assets/menu-burgers.jpeg" alt="Menú burgers y hot dogs"></a>
+      <a href="assets/menu-alitas.jpeg" target="_blank"><img src="assets/menu-alitas.jpeg" alt="Menú alitas y boneless"></a>
+      <a href="assets/menu-snacks.jpeg" target="_blank"><img src="assets/menu-snacks.jpeg" alt="Menú snacks y combo kids"></a>
+      <a href="assets/menu-malteadas.jpeg" target="_blank"><img src="assets/menu-malteadas.jpeg" alt="Menú malteadas y sodas"></a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contacto">
+  <div class="grid">
+    <div>
+      <h2>Pide a Domicilio</h2>
+      <p>Llámanos y te lo llevamos. También aceptamos pago con tarjeta a la entrega.</p>
+      <div class="info-row"><div class="ic">📞</div> 786 154 9576</div>
+      <div class="info-row"><div class="ic">📞</div> 786 126 3868</div>
+      <div class="info-row"><div class="ic">🛵</div> Servicio a domicilio</div>
+      <div class="info-row"><div class="ic">💳</div> Pago con cualquier tarjeta</div>
+      <div class="social">
+        <a href="#" title="Facebook">f</a>
+        <a href="#" title="Instagram">◎</a>
+        <span style="align-self:center;font-family:'Bebas Neue';letter-spacing:1px;color:#cfc7b6">@mrbitburger</span>
+      </div>
+    </div>
+    <div class="qr-card">
+      <h3>Menú Digital</h3>
+      <div class="qbox" aria-label="Código QR del menú"></div>
+      <p style="margin:0;font-family:'Bebas Neue';letter-spacing:2px;color:var(--red)">ESCANEA Y ORDENA</p>
+    </div>
+  </div>
+</section>
+
+<div class="checker"></div>
+<footer>
+  <b>MR BIT BURGER®</b> — Hamburguesas artesanales · Buen Provecho<br>
+  Charola para llevar costo extra $5. Agradecemos su comprensión. © 2026
+</footer>
+
+<script>
+const MENU = [
+  // BURGERS  (combo: papas+refresco / papas+malteada)
+  {c:'burgers',n:'California Burger',d:'Pan artesanal, carne, queso amarillo y vegetales.',p:79,combo:[119,139]},
+  {c:'burgers',n:'Hawaian Burger',d:'Pan artesanal, carne, queso blanco, jamón, piña y vegetales.',p:79,combo:[119,139]},
+  {c:'burgers',n:'Western BBQ Burger',d:'Carne, queso amarillo, tocino, aros de cebolla (2 pzs), salsa BBQ y vegetales.',p:79,combo:[119,139]},
+  {c:'burgers',n:'Mexican Burger',d:'Carne, queso blanco, chorizo, aguacate y vegetales.',p:79,combo:[119,139]},
+  {c:'burgers',n:'Guacamole Burger',d:'Carne, queso blanco, tocino, guacamole y vegetales.',p:79,combo:[119,139]},
+  {c:'burgers',n:'Chicken Burger',d:'Medallón de pollo a la plancha, queso blanco, tocino y vegetales.',p:79,combo:[119,139]},
+  {c:'burgers',n:'Shrimp Burger',d:'Camarones a la plancha (100 gr), queso blanco, guacamole y vegetales.',p:89,combo:[129,149]},
+  {c:'burgers',n:'Mr. Crunchy Burger',d:'Tiras de pollo crunchy (135 gr), cebolla caramelizada y salsa especial.',p:89,combo:[129,149]},
+  {c:'burgers',n:'Mr Bit Special (Slider)',d:'Pan especial de mantequilla, carne, queso amarillo, tocino, pepinillos. (Sin vegetales)',p:59,combo:null,tag:'Para el antojo'},
+  // HOT DOGS
+  {c:'hotdogs',n:'Mr. Bit Dog',d:'Tocino y vegetales.',p:49,combo:[89,109]},
+  {c:'hotdogs',n:'Mr. Cheese Dog',d:'Tocino, queso derretido a la plancha y verduras.',p:49,combo:[89,109]},
+  {c:'hotdogs',n:'Mr. Peppe Dog',d:'Queso derretido a la plancha y pepperoni.',p:49,combo:[89,109]},
+  // ALITAS  (6 / 12 pzs)
+  {c:'alitas',n:'Alitas Habanero',d:'Alitas con salsa Habanero.',pcs:[85,135]},
+  {c:'alitas',n:'Alitas Búfalo Hot',d:'Alitas con salsa Búfalo Hot.',pcs:[85,135]},
+  {c:'alitas',n:'Alitas BBQ',d:'Alitas con salsa BBQ.',pcs:[85,135]},
+  {c:'alitas',n:'Alitas Mango Habanero',d:'Alitas con salsa Mango Habanero.',pcs:[85,135]},
+  {c:'alitas',n:'Alitas Piña Habanero',d:'Alitas con salsa Piña Habanero.',pcs:[85,135]},
+  // BONELESS (6 / 12 pzs)
+  {c:'boneless',n:'Boneless Habanero',d:'Boneless con salsa Habanero.',pcs:[95,149]},
+  {c:'boneless',n:'Boneless Búfalo Hot',d:'Boneless con salsa Búfalo Hot.',pcs:[95,149]},
+  {c:'boneless',n:'Boneless BBQ',d:'Boneless con salsa BBQ.',pcs:[95,149]},
+  {c:'boneless',n:'Boneless Mango Habanero',d:'Boneless con salsa Mango Habanero.',pcs:[95,149]},
+  {c:'boneless',n:'Boneless Piña Habanero',d:'Boneless con salsa Piña Habanero.',pcs:[95,149]},
+  // SNACKS
+  {c:'snacks',n:'Onion Rings (Aros de cebolla)',d:'Orden de 7 pzs, aderezo ranch y zanahoria.',p:55},
+  {c:'snacks',n:'Mozzarella Sticks',d:'Orden de 6 pzs, aderezo ranch y zanahoria.',p:79},
+  {c:'snacks',n:'Papas a la Francesa',d:'Orden de 350 gr aprox.',p:55},
+  {c:'snacks',n:'Papas Gajo',d:'Orden de 350 gr aprox.',p:59},
+  // COMBO KIDS
+  {c:'kids',n:'Mr. Kids Burger',d:'Hamburguesa Mr. Kids (pan bimbollo), papas a la francesa + jugo del valle chico.',p:79},
+  {c:'kids',n:'Mr. Kids Nuggets',d:'Orden de 6 nuggets, papas a la francesa + jugo del valle chico.',p:79},
+  // MALTEADAS ($65) leche y helado artesanal
+  {c:'malteadas',n:'Malteada de Fresa',d:'A base de leche y helado artesanal.',p:65},
+  {c:'malteadas',n:'Malteada de Vainilla',d:'A base de leche y helado artesanal.',p:65},
+  {c:'malteadas',n:'Malteada de Chocolate',d:'A base de leche y helado artesanal.',p:65},
+  {c:'malteadas',n:'Galleta de Oreo',d:'A base de leche y helado artesanal.',p:65},
+  {c:'malteadas',n:'Queso con Zarza',d:'A base de leche y helado artesanal.',p:65},
+  {c:'malteadas',n:'Chocoreta',d:'A base de leche y helado artesanal.',p:65},
+  {c:'malteadas',n:'Sabor de Temporada',d:'Pregunta por el sabor disponible.',p:65},
+  // SODAS ITALIANAS ($55)
+  {c:'sodas',n:'Soda Italiana de Durazno',d:'Refrescante soda italiana.',p:55},
+  {c:'sodas',n:'Soda Italiana Mora Azul',d:'Refrescante soda italiana.',p:55},
+  {c:'sodas',n:'Soda Italiana de Cereza',d:'Refrescante soda italiana.',p:55},
+];
+const LABEL={burgers:'Burger',hotdogs:'Hot Dog',alitas:'Alitas',boneless:'Boneless',snacks:'Snack',kids:'Kids',malteadas:'Malteada',sodas:'Soda'};
+
+function priceHtml(it){
+  if(it.pcs) return '<span class="price">$'+it.pcs[0]+'</span>';
+  return '<span class="price">$'+it.p+'</span>';
+}
+function comboHtml(it){
+  if(it.pcs) return '<div class="combo"><span>6 pzs <b>$'+it.pcs[0]+'</b></span><span>12 pzs <b>$'+it.pcs[1]+'</b></span></div>';
+  if(it.combo) return '<div class="combo"><span>+ Papas y refresco <b>$'+it.combo[0]+'</b></span><span>+ Papas y malteada <b>$'+it.combo[1]+'</b></span></div>';
+  return '';
+}
+function render(cat){
+  const grid=document.getElementById('menuGrid');
+  grid.innerHTML=MENU.filter(it=>cat==='all'||it.c===cat).map(it=>`
+    <div class="menu-item">
+      <div class="mi-body">
+        <div class="mi-top"><h3>${it.n}</h3>${priceHtml(it)}</div>
+        <div class="desc">${it.d}</div>
+        ${comboHtml(it)}
+      </div>
+      <div class="cat-badge">${LABEL[it.c]}</div>
+    </div>`).join('');
+}
+document.querySelectorAll('#filters button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('#filters button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    render(b.dataset.cat);
+  });
+});
+render('all');
+</script>
+</body>
+</html>
